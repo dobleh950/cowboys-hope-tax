@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hope Tax — Quantifying Dallas Cowboys Fan Misery Since 2000</title>
+<style>
+:root{--navy:#0a1628;--panel:#101f38;--silver:#c7d2e0;--dim:#8fa3bd;--accent:#ffb454;--red:#ff6b6b;--line:#22365a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--navy);color:var(--silver);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.kicker{font-family:Helvetica,Arial,sans-serif;letter-spacing:.25em;font-size:12px;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;color:#fff;margin:10px 0 14px}
+h2{font-size:26px;color:#fff;margin:44px 0 10px}
+p{margin:10px 0;font-size:17px}
+.big{font-size:clamp(44px,9vw,84px);color:var(--accent);font-weight:bold;line-height:1;font-variant-numeric:tabular-nums}
+.sub{color:var(--dim);font-family:Helvetica,Arial,sans-serif;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card .n{font-size:40px;color:#fff;font-weight:bold;line-height:1.1}
+.card .l{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--dim)}
+.card.hl{border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:14px;margin:14px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.dal td{color:var(--accent);font-weight:bold;background:rgba(255,180,84,.07)}
+.bar{height:10px;background:#1b2c4c;border-radius:5px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#5b84c4,var(--accent))}
+tr.dal .bar i{background:linear-gradient(90deg,var(--red),var(--accent))}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.sliders label{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--dim);display:block}
+input[type=range]{width:100%;accent-color:var(--accent)}
+canvas{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.note{font-size:14px;color:var(--dim)}
+a{color:#9fc2ff}
+.verdict{background:var(--panel);border-left:5px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 22px;margin:26px 0;font-size:19px}
+</style></head><body><div class="wrap">
+<div class="kicker">Fan misery, measured &middot; 2000&ndash;2025 &middot; 7,017 real NFL games</div>
+<h1>The Hope Tax</h1>
+<p>Bad teams don't break your heart. They never raise it. Real misery needs <em>hope</em> &mdash; wins, primetime slots, 12&ndash;5 seasons &mdash; taxed, year after year, by January. So we measured the tax: <strong>how many regular-season wins did each fanbase pay for every single playoff win?</strong></p>
+
+<div class="cards">
+<div class="card hl"><div class="n">224</div><div class="l">Cowboys regular-season wins since 2000 &mdash; 11th most in the NFL</div></div>
+<div class="card hl"><div class="n">0</div><div class="l">conference championship appearances in those 26 seasons</div></div>
+<div class="card hl"><div class="n">56.0</div><div class="l">regular-season wins paid per playoff win (224 &divide; 4) &mdash; the Hope Tax</div></div>
+<div class="card hl"><div class="n">9</div><div class="l">seasons of 10+ wins that never reached a conference final</div></div>
+</div>
+
+<p>Only four franchises have failed to reach a conference championship game since 2000: Cleveland, Miami, Houston &mdash; and Dallas. The other three were mostly bad. Dallas won <strong>224 games</strong> in that span, more than any of them, more than 21 of the 32 teams in football. The Cowboys are, by the numbers, <strong>the winningest team that never arrives</strong>.</p>
+
+<h2>Seconds since the last parade</h2>
+<div class="big" id="counter">&mdash;</div>
+<p class="sub">seconds since Dallas last won a Super Bowl (January 28, 1996) &mdash; and counting, live. A child born that night is now old enough to have a child who has also never seen it.</p>
+
+<h2>The Hope Tax leaderboard</h2>
+<p>Regular-season wins per playoff win, 2000&ndash;2025. Miami and Cleveland fans pay more per January win &mdash; but they were rarely sold a contender. Dallas paid contender prices: 10 playoff trips, 6 one-and-done exits, 56 primetime losses (2nd most in the league), 12 Thanksgiving losses in front of the whole country.</p>
+<table id="tax"></table>
+
+<h2>Build your own misery index</h2>
+<p>Disagree with our weights? Drag them. The index normalizes each ingredient across all 32 teams (0&ndash;100) and re-ranks every fanbase live.</p>
+<div class="sliders" id="sliders"></div>
+<table id="index"></table>
+<p class="note" id="verdict-line"></p>
+
+<h2>26 seasons of almost</h2>
+<p>Each bar is a Cowboys season: regular-season wins, with playoff seasons marked. The pattern is the pain &mdash; 13&ndash;3, 12&ndash;4, 12&ndash;5, 12&ndash;5, 12&ndash;5&hellip; and never once past the divisional round.</p>
+<canvas id="seasons" width="940" height="340"></canvas>
+
+<div class="verdict">Verdict: Cowboys misery is not losing. It is <strong>winning just enough, on national television, forever</strong> &mdash; 224 wins of hope, taxed at 56 wins per January victory, with the conference-final drought now at 30 seasons and counting.</div>
+
+<h2>Method &amp; sources</h2>
+<p class="note">Every figure is computed from the nflverse games dataset (7,017 games, seasons 2000&ndash;2025; relocated franchises merged: Rams, Chargers, Raiders). Primetime = kickoff at/after 19:00 as listed. Thanksgiving = Thursday games in late November. Upset loss = lost as a favorite of 7+ points (closing spread). False-hope season = 10+ regular-season wins without reaching the conference final. Pre-2000 last-appearance years (Dallas 1995, Miami 1992, Cleveland 1989) are public record. Data: <a href="https://github.com/nflverse/nfldata">nflverse/nfldata</a> (games.csv). Recompute script and dataset ship with the source repository. Pain is subjective; the arithmetic is not.</p>
+</div>
+<script>
+const D = {"teams": {"ARI": {"losses": 249, "wins": 180, "blowout_losses": 63, "primetime_losses": 28, "december_losses": 76, "close_losses": 52, "ot_losses": 9, "upset_losses": 9, "thanksgiving_losses": 1, "playoff_wins": 5, "playoff_losses": 5, "playoff_apps": 5, "one_and_done": 2, "false_hope": 4, "reg_wins": 175, "sb_wins": 0, "last_conf": 2015, "last_sb": null, "drought_conf": 10, "hope_tax": 35.0}, "ATL": {"wins": 211, "losses": 223, "blowout_losses": 40, "primetime_losses": 29, "close_losses": 52, "december_losses": 68, "ot_losses": 18, "upset_losses": 10, "playoff_wins": 6, "playoff_losses": 8, "thanksgiving_losses": 3, "playoff_apps": 8, "one_and_done": 3, "false_hope": 4, "reg_wins": 205, "sb_wins": 0, "last_conf": 2016, "last_sb": null, "drought_conf": 9, "hope_tax": 34.2}, "BAL": {"wins": 270, "losses": 183, "primetime_losses": 39, "close_losses": 58, "playoff_wins": 18, "upset_losses": 17, "december_losses": 52, "playoff_losses": 14, "blowout_losses": 14, "ot_losses": 15, "thanksgiving_losses": 2, "playoff_apps": 16, "one_and_done": 5, "false_hope": 10, "reg_wins": 252, "sb_wins": 2, "last_conf": 2023, "last_sb": 2012, "drought_conf": 2, "hope_tax": 14.0}, "BUF": {"wins": 218, "losses": 218, "close_losses": 58, "blowout_losses": 46, "december_losses": 63, "ot_losses": 16, "primetime_losses": 28, "upset_losses": 10, "playoff_losses": 8, "playoff_wins": 8, "playoff_apps": 8, "one_and_done": 2, "false_hope": 5, "reg_wins": 210, "sb_wins": 0, "last_conf": 2024, "last_sb": null, "drought_conf": 1, "hope_tax": 26.2}, "CAR": {"losses": 239, "close_losses": 59, "wins": 197, "ot_losses": 11, "december_losses": 65, "blowout_losses": 53, "primetime_losses": 29, "playoff_wins": 8, "playoff_losses": 8, "upset_losses": 5, "playoff_apps": 8, "one_and_done": 4, "false_hope": 3, "reg_wins": 189, "sb_wins": 0, "last_conf": 2015, "last_sb": null, "drought_conf": 10, "hope_tax": 23.6}, "CHI": {"losses": 231, "close_losses": 49, "blowout_losses": 36, "wins": 201, "primetime_losses": 47, "december_losses": 72, "playoff_losses": 7, "ot_losses": 14, "thanksgiving_losses": 3, "upset_losses": 4, "playoff_wins": 4, "playoff_apps": 7, "one_and_done": 4, "false_hope": 5, "reg_wins": 197, "sb_wins": 0, "last_conf": 2010, "last_sb": 1985, "drought_conf": 15, "hope_tax": 49.2}, "CIN": {"losses": 230, "blowout_losses": 43, "wins": 200, "close_losses": 52, "december_losses": 62, "ot_losses": 13, "primetime_losses": 35, "upset_losses": 12, "playoff_losses": 9, "thanksgiving_losses": 1, "playoff_wins": 5, "playoff_apps": 9, "one_and_done": 7, "false_hope": 6, "reg_wins": 195, "sb_wins": 0, "last_conf": 2022, "last_sb": null, "drought_conf": 3, "hope_tax": 39.0}, "CLE": {"losses": 279, "wins": 145, "blowout_losses": 51, "december_losses": 89, "close_losses": 54, "ot_losses": 16, "primetime_losses": 22, "upset_losses": 2, "playoff_losses": 3, "playoff_wins": 1, "playoff_apps": 3, "one_and_done": 2, "false_hope": 3, "reg_wins": 144, "sb_wins": 0, "last_conf": 1989, "last_sb": null, "drought_conf": 36, "hope_tax": 144.0}, "DAL": {"losses": 206, "blowout_losses": 40, "close_losses": 46, "primetime_losses": 56, "wins": 228, "ot_losses": 14, "thanksgiving_losses": 12, "december_losses": 63, "upset_losses": 18, "playoff_losses": 10, "playoff_wins": 4, "playoff_apps": 10, "one_and_done": 6, "false_hope": 9, "reg_wins": 224, "sb_wins": 0, "last_conf": 1995, "last_sb": 1995, "drought_conf": 30, "hope_tax": 56.0}, "DEN": {"losses": 200, "wins": 239, "close_losses": 49, "upset_losses": 21, "december_losses": 66, "playoff_losses": 10, "ot_losses": 14, "primetime_losses": 43, "blowout_losses": 39, "playoff_wins": 8, "thanksgiving_losses": 1, "playoff_apps": 11, "one_and_done": 6, "false_hope": 6, "reg_wins": 231, "sb_wins": 1, "last_conf": 2025, "last_sb": 2015, "drought_conf": 0, "hope_tax": 28.9}, "DET": {"wins": 169, "losses": 257, "blowout_losses": 51, "primetime_losses": 23, "thanksgiving_losses": 20, "december_losses": 78, "close_losses": 53, "upset_losses": 11, "ot_losses": 10, "playoff_losses": 5, "playoff_wins": 2, "playoff_apps": 5, "one_and_done": 4, "false_hope": 3, "reg_wins": 167, "sb_wins": 0, "last_conf": 2023, "last_sb": null, "drought_conf": 2, "hope_tax": 83.5}, "GB": {"losses": 176, "wins": 275, "close_losses": 48, "blowout_losses": 24, "upset_losses": 24, "december_losses": 38, "playoff_wins": 15, "playoff_losses": 18, "primetime_losses": 47, "ot_losses": 12, "thanksgiving_losses": 4, "playoff_apps": 19, "one_and_done": 8, "false_hope": 10, "reg_wins": 260, "sb_wins": 1, "last_conf": 2020, "last_sb": 2010, "drought_conf": 5, "hope_tax": 17.3}, "HOU": {"wins": 181, "losses": 223, "blowout_losses": 43, "close_losses": 41, "december_losses": 67, "ot_losses": 11, "primetime_losses": 31, "upset_losses": 10, "playoff_wins": 7, "playoff_losses": 9, "playoff_apps": 9, "one_and_done": 2, "false_hope": 7, "reg_wins": 174, "sb_wins": 0, "last_conf": null, "last_sb": null, "drought_conf": 26, "hope_tax": 24.9}, "IND": {"wins": 259, "losses": 188, "close_losses": 44, "upset_losses": 17, "december_losses": 56, "ot_losses": 15, "playoff_losses": 14, "blowout_losses": 31, "primetime_losses": 38, "playoff_wins": 13, "thanksgiving_losses": 1, "playoff_apps": 15, "one_and_done": 8, "false_hope": 11, "reg_wins": 246, "sb_wins": 1, "last_conf": 2014, "last_sb": 2006, "drought_conf": 11, "hope_tax": 18.9}, "JAX": {"wins": 170, "losses": 260, "close_losses": 50, "blowout_losses": 43, "upset_losses": 17, "primetime_losses": 23, "december_losses": 80, "playoff_losses": 5, "ot_losses": 10, "playoff_wins": 4, "playoff_apps": 5, "one_and_done": 2, "false_hope": 3, "reg_wins": 166, "sb_wins": 0, "last_conf": 2017, "last_sb": null, "drought_conf": 8, "hope_tax": 41.5}, "KC": {"losses": 194, "close_losses": 58, "ot_losses": 15, "wins": 256, "december_losses": 56, "primetime_losses": 31, "thanksgiving_losses": 2, "blowout_losses": 27, "playoff_losses": 11, "upset_losses": 14, "playoff_wins": 18, "playoff_apps": 14, "one_and_done": 6, "false_hope": 7, "reg_wins": 238, "sb_wins": 3, "last_conf": 2024, "last_sb": 2023, "drought_conf": 1, "hope_tax": 13.2}, "LA": {"wins": 216, "losses": 227, "upset_losses": 22, "close_losses": 47, "primetime_losses": 33, "december_losses": 67, "playoff_losses": 10, "playoff_wins": 13, "blowout_losses": 50, "ot_losses": 13, "playoff_apps": 11, "one_and_done": 4, "false_hope": 6, "reg_wins": 203, "sb_wins": 1, "last_conf": 2025, "last_sb": 2021, "drought_conf": 0, "hope_tax": 15.6}, "LAC": {"losses": 216, "close_losses": 75, "blowout_losses": 21, "ot_losses": 19, "primetime_losses": 40, "wins": 220, "december_losses": 58, "upset_losses": 16, "playoff_losses": 10, "playoff_wins": 5, "playoff_apps": 10, "one_and_done": 6, "false_hope": 7, "reg_wins": 215, "sb_wins": 0, "last_conf": 2007, "last_sb": null, "drought_conf": 18, "hope_tax": 43.0}, "LV": {"wins": 168, "losses": 262, "close_losses": 50, "december_losses": 83, "playoff_wins": 4, "playoff_losses": 5, "primetime_losses": 36, "ot_losses": 10, "upset_losses": 6, "blowout_losses": 53, "thanksgiving_losses": 2, "playoff_apps": 5, "one_and_done": 2, "false_hope": 3, "reg_wins": 164, "sb_wins": 0, "last_conf": 2002, "last_sb": 1983, "drought_conf": 23, "hope_tax": 41.0}, "MIA": {"wins": 204, "losses": 224, "close_losses": 54, "ot_losses": 9, "december_losses": 66, "playoff_wins": 1, "blowout_losses": 45, "playoff_losses": 6, "primetime_losses": 38, "upset_losses": 4, "thanksgiving_losses": 2, "playoff_apps": 6, "one_and_done": 5, "false_hope": 7, "reg_wins": 203, "sb_wins": 0, "last_conf": 1992, "last_sb": 1973, "drought_conf": 33, "hope_tax": 203.0}, "MIN": {"wins": 228, "losses": 206, "blowout_losses": 35, "ot_losses": 12, "december_losses": 65, "upset_losses": 10, "playoff_wins": 5, "playoff_losses": 10, "primetime_losses": 47, "close_losses": 45, "thanksgiving_losses": 1, "playoff_apps": 10, "one_and_done": 5, "false_hope": 6, "reg_wins": 223, "sb_wins": 0, "last_conf": 2017, "last_sb": null, "drought_conf": 8, "hope_tax": 44.6}, "NE": {"losses": 150, "close_losses": 32, "wins": 317, "ot_losses": 10, "upset_losses": 21, "blowout_losses": 17, "thanksgiving_losses": 2, "december_losses": 40, "primetime_losses": 35, "playoff_wins": 33, "playoff_losses": 13, "playoff_apps": 19, "one_and_done": 4, "false_hope": 6, "reg_wins": 284, "sb_wins": 6, "last_conf": 2025, "last_sb": 2018, "drought_conf": 0, "hope_tax": 8.6}, "NO": {"losses": 199, "wins": 241, "december_losses": 59, "playoff_wins": 10, "playoff_losses": 9, "upset_losses": 27, "primetime_losses": 35, "close_losses": 48, "blowout_losses": 23, "ot_losses": 11, "thanksgiving_losses": 3, "playoff_apps": 10, "one_and_done": 2, "false_hope": 7, "reg_wins": 231, "sb_wins": 1, "last_conf": 2018, "last_sb": 2009, "drought_conf": 7, "hope_tax": 23.1}, "NYG": {"wins": 201, "losses": 237, "primetime_losses": 61, "playoff_wins": 11, "blowout_losses": 48, "playoff_losses": 7, "close_losses": 54, "upset_losses": 13, "december_losses": 72, "ot_losses": 10, "thanksgiving_losses": 4, "playoff_apps": 9, "one_and_done": 5, "false_hope": 5, "reg_wins": 190, "sb_wins": 2, "last_conf": 2011, "last_sb": 2011, "drought_conf": 14, "hope_tax": 17.3}, "NYJ": {"wins": 182, "losses": 251, "upset_losses": 6, "close_losses": 41, "primetime_losses": 41, "blowout_losses": 55, "december_losses": 79, "playoff_losses": 6, "playoff_wins": 6, "ot_losses": 12, "thanksgiving_losses": 2, "playoff_apps": 6, "one_and_done": 2, "false_hope": 4, "reg_wins": 176, "sb_wins": 0, "last_conf": 2010, "last_sb": 1968, "drought_conf": 15, "hope_tax": 29.3}, "PHI": {"wins": 273, "losses": 182, "close_losses": 43, "december_losses": 49, "playoff_wins": 20, "playoff_losses": 16, "ot_losses": 10, "upset_losses": 22, "blowout_losses": 26, "primetime_losses": 45, "thanksgiving_losses": 1, "playoff_apps": 18, "one_and_done": 7, "false_hope": 8, "reg_wins": 253, "sb_wins": 2, "last_conf": 2024, "last_sb": 2024, "drought_conf": 1, "hope_tax": 12.7}, "PIT": {"losses": 168, "close_losses": 51, "wins": 280, "ot_losses": 15, "primetime_losses": 46, "december_losses": 42, "upset_losses": 19, "playoff_wins": 15, "playoff_losses": 15, "blowout_losses": 18, "thanksgiving_losses": 1, "playoff_apps": 17, "one_and_done": 9, "false_hope": 10, "reg_wins": 265, "sb_wins": 2, "last_conf": 2016, "last_sb": 2008, "drought_conf": 9, "hope_tax": 17.7}, "SEA": {"losses": 191, "blowout_losses": 30, "close_losses": 44, "wins": 260, "december_losses": 49, "primetime_losses": 26, "ot_losses": 16, "playoff_losses": 14, "upset_losses": 16, "playoff_wins": 17, "thanksgiving_losses": 3, "playoff_apps": 16, "one_and_done": 5, "false_hope": 9, "reg_wins": 243, "sb_wins": 2, "last_conf": 2025, "last_sb": 2025, "drought_conf": 0, "hope_tax": 14.3}, "SF": {"losses": 223, "wins": 222, "ot_losses": 14, "close_losses": 54, "december_losses": 59, "blowout_losses": 45, "playoff_losses": 10, "upset_losses": 16, "playoff_wins": 15, "primetime_losses": 37, "thanksgiving_losses": 2, "playoff_apps": 10, "one_and_done": 1, "false_hope": 3, "reg_wins": 207, "sb_wins": 0, "last_conf": 2023, "last_sb": null, "drought_conf": 2, "hope_tax": 13.8}, "TB": {"wins": 206, "losses": 232, "upset_losses": 14, "close_losses": 62, "ot_losses": 19, "primetime_losses": 33, "december_losses": 71, "playoff_losses": 8, "blowout_losses": 28, "playoff_wins": 9, "thanksgiving_losses": 1, "playoff_apps": 10, "one_and_done": 6, "false_hope": 5, "reg_wins": 197, "sb_wins": 2, "last_conf": 2020, "last_sb": 2020, "drought_conf": 5, "hope_tax": 21.9}, "TEN": {"losses": 228, "close_losses": 52, "primetime_losses": 26, "wins": 207, "playoff_losses": 9, "blowout_losses": 56, "december_losses": 68, "ot_losses": 12, "playoff_wins": 5, "upset_losses": 5, "playoff_apps": 9, "one_and_done": 5, "false_hope": 6, "reg_wins": 202, "sb_wins": 0, "last_conf": 2019, "last_sb": null, "drought_conf": 6, "hope_tax": 40.4}, "WAS": {"wins": 178, "losses": 250, "upset_losses": 10, "close_losses": 56, "december_losses": 72, "blowout_losses": 48, "thanksgiving_losses": 5, "ot_losses": 12, "primetime_losses": 46, "playoff_wins": 3, "playoff_losses": 6, "playoff_apps": 6, "one_and_done": 4, "false_hope": 2, "reg_wins": 175, "sb_wins": 0, "last_conf": 2024, "last_sb": 1991, "drought_conf": 1, "hope_tax": 58.3}}, "seasons": {"2000": {"w": 5, "l": 11, "playoffs": false, "pw": 0}, "2001": {"w": 5, "l": 11, "playoffs": false, "pw": 0}, "2002": {"w": 5, "l": 11, "playoffs": false, "pw": 0}, "2003": {"w": 10, "l": 6, "playoffs": true, "pw": 0}, "2004": {"w": 6, "l": 10, "playoffs": false, "pw": 0}, "2005": {"w": 9, "l": 7, "playoffs": false, "pw": 0}, "2006": {"w": 9, "l": 7, "playoffs": true, "pw": 0}, "2007": {"w": 13, "l": 3, "playoffs": true, "pw": 0}, "2008": {"w": 9, "l": 7, "playoffs": false, "pw": 0}, "2009": {"w": 11, "l": 5, "playoffs": true, "pw": 1}, "2010": {"w": 6, "l": 10, "playoffs": false, "pw": 0}, "2011": {"w": 8, "l": 8, "playoffs": false, "pw": 0}, "2012": {"w": 8, "l": 8, "playoffs": false, "pw": 0}, "2013": {"w": 8, "l": 8, "playoffs": false, "pw": 0}, "2014": {"w": 12, "l": 4, "playoffs": true, "pw": 1}, "2015": {"w": 4, "l": 12, "playoffs": false, "pw": 0}, "2016": {"w": 13, "l": 3, "playoffs": true, "pw": 0}, "2017": {"w": 9, "l": 7, "playoffs": false, "pw": 0}, "2018": {"w": 10, "l": 6, "playoffs": true, "pw": 1}, "2019": {"w": 8, "l": 8, "playoffs": false, "pw": 0}, "2020": {"w": 6, "l": 10, "playoffs": false, "pw": 0}, "2021": {"w": 12, "l": 5, "playoffs": true, "pw": 0}, "2022": {"w": 12, "l": 5, "playoffs": true, "pw": 1}, "2023": {"w": 12, "l": 5, "playoffs": true, "pw": 0}, "2024": {"w": 7, "l": 10, "playoffs": false, "pw": 0}, "2025": {"w": 7, "l": 9, "playoffs": false, "pw": 0}}, "names": {"ARI": "Arizona Cardinals", "ATL": "Atlanta Falcons", "BAL": "Baltimore Ravens", "BUF": "Buffalo Bills", "CAR": "Carolina Panthers", "CHI": "Chicago Bears", "CIN": "Cincinnati Bengals", "CLE": "Cleveland Browns", "DAL": "Dallas Cowboys", "DEN": "Denver Broncos", "DET": "Detroit Lions", "GB": "Green Bay Packers", "HOU": "Houston Texans", "IND": "Indianapolis Colts", "JAX": "Jacksonville Jaguars", "KC": "Kansas City Chiefs", "LA": "Los Angeles Rams", "LAC": "Los Angeles Chargers", "LV": "Las Vegas Raiders", "MIA": "Miami Dolphins", "MIN": "Minnesota Vikings", "NE": "New England Patriots", "NO": "New Orleans Saints", "NYG": "New York Giants", "NYJ": "New York Jets", "PHI": "Philadelphia Eagles", "PIT": "Pittsburgh Steelers", "SEA": "Seattle Seahawks", "SF": "San Francisco 49ers", "TB": "Tampa Bay Buccaneers", "TEN": "Tennessee Titans", "WAS": "Washington Commanders"}};
+const T = D.teams, NAMES = D.names;
+const fmt = n => n.toLocaleString('en-US');
+function tick(){
+  const s = Math.floor((Date.now() - Date.UTC(1996,0,29,3,0,0)) / 1000);
+  document.getElementById('counter').textContent = fmt(s);
+}
+tick(); setInterval(tick, 1000);
+
+const rows = Object.keys(T).map(k => [k, T[k]]).sort((a,b)=>b[1].hope_tax-a[1].hope_tax).slice(0,10);
+document.getElementById('tax').innerHTML =
+ '<tr><th>Fanbase</th><th>Reg. wins</th><th>Playoff wins</th><th>Hope Tax</th><th></th></tr>' +
+ rows.map(([k,v])=>`<tr class="${k==='DAL'?'dal':''}"><td>${NAMES[k]}</td><td>${v.reg_wins}</td><td>${v.playoff_wins}</td><td>${v.hope_tax.toFixed(1)}</td><td><div class="bar"><i style="width:${v.hope_tax/rows[0][1].hope_tax*100}%"></i></div></td></tr>`).join('');
+
+const ING = [
+ ['drought_conf','Conference-final drought (seasons)',3],
+ ['false_hope','False-hope seasons (10+ wins, no final)',2],
+ ['one_and_done','One-and-done playoff exits',2],
+ ['primetime_losses','Primetime losses',1],
+ ['thanksgiving_losses','Thanksgiving losses',1],
+ ['upset_losses','Upset losses (favored by 7+)',1],
+ ['hope_tax','Hope Tax (wins per playoff win)',2],
+];
+const maxes = {}; ING.forEach(([k])=>maxes[k]=Math.max(...Object.values(T).map(v=>v[k])));
+const sl = document.getElementById('sliders');
+ING.forEach(([k,label,w],i)=>{
+  sl.innerHTML += `<div><label>${label}: <span id="wv${i}">${w}</span></label><input type="range" min="0" max="5" step="0.5" value="${w}" id="w${i}"></div>`;
+});
+function renderIndex(){
+  const w = ING.map((_,i)=>parseFloat(document.getElementById('w'+i).value));
+  ING.forEach((_,i)=>document.getElementById('wv'+i).textContent=w[i]);
+  const tot = w.reduce((a,b)=>a+b,0) || 1;
+  const scored = Object.keys(T).map(k=>{
+    let s=0; ING.forEach(([key],i)=>{ s += w[i]*(T[k][key]/maxes[key]); });
+    return [k, s/tot*100];
+  }).sort((a,b)=>b[1]-a[1]);
+  const rank = scored.findIndex(([k])=>k==='DAL')+1;
+  document.getElementById('index').innerHTML =
+   '<tr><th>#</th><th>Fanbase</th><th>Misery Index</th><th></th></tr>' +
+   scored.slice(0,10).map(([k,s],i)=>`<tr class="${k==='DAL'?'dal':''}"><td>${i+1}</td><td>${NAMES[k]}</td><td>${s.toFixed(1)}</td><td><div class="bar"><i style="width:${s}%"></i></div></td></tr>`).join('');
+  document.getElementById('verdict-line').textContent =
+   `With these weights, Dallas ranks #${rank} of 32 in fan misery. Slide the drought and false-hope weights up — the things Cowboys fans actually feel — and watch America's Team climb.`;
+}
+ING.forEach((_,i)=>document.getElementById('w'+i).addEventListener('input', renderIndex));
+renderIndex();
+
+const c = document.getElementById('seasons'), ctx = c.getContext('2d');
+const yrs = Object.keys(D.seasons).sort();
+const bw = c.width / yrs.length;
+ctx.font = '11px Helvetica, Arial, sans-serif';
+yrs.forEach((y,i)=>{
+  const s = D.seasons[y], h = s.w/14*(c.height-70);
+  ctx.fillStyle = s.playoffs ? '#ffb454' : '#3d5a8a';
+  ctx.fillRect(i*bw+4, c.height-40-h, bw-8, h);
+  if (s.pw>0){ ctx.fillStyle='#ff6b6b'; ctx.beginPath(); ctx.arc(i*bw+bw/2, c.height-52-h, 5, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#8fa3bd';
+  if (i%2===0) ctx.fillText(y.slice(2), i*bw+4, c.height-22);
+  ctx.fillStyle = '#fff';
+  ctx.fillText(s.w, i*bw+bw/2-4, c.height-46-h);
+});
+ctx.fillStyle='#8fa3bd';
+ctx.fillText('orange = playoff season   red dot = playoff win (only 4 in 26 years)', 8, 20);
+</script></body></html>
