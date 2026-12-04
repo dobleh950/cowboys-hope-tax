@@ -93,7 +93,7 @@ const ING = [
  ['upset_losses','Upset losses (favored by 7+)',1],
  ['hope_tax','Hope Tax (wins per playoff win)',2],
 ];
-const maxes = {}; ING.forEach(([k])=>maxes[k]=Math.max(...Object.values(T).map(v=>v[k])));
+const maxes = {}; ING.forEach(([k])=>maxes[k]=Math.max(...Object.values(T).map(v=>v[k]||0)));
 const sl = document.getElementById('sliders');
 ING.forEach(([k,label,w],i)=>{
   sl.innerHTML += `<div><label>${label}: <span id="wv${i}">${w}</span></label><input type="range" min="0" max="5" step="0.5" value="${w}" id="w${i}"></div>`;
