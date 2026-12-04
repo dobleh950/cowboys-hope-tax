@@ -103,7 +103,7 @@ function renderIndex(){
   ING.forEach((_,i)=>document.getElementById('wv'+i).textContent=w[i]);
   const tot = w.reduce((a,b)=>a+b,0) || 1;
   const scored = Object.keys(T).map(k=>{
-    let s=0; ING.forEach(([key],i)=>{ s += w[i]*(T[k][key]/maxes[key]); });
+    let s=0; ING.forEach(([key],i)=>{ s += w[i]*((T[k][key]||0)/maxes[key]); });
     return [k, s/tot*100];
   }).sort((a,b)=>b[1]-a[1]);
   const rank = scored.findIndex(([k])=>k==='DAL')+1;
